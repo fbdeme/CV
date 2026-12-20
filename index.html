@@ -62,28 +62,20 @@
       <figcaption>Two models agree on the answer. What would show that they learned the same thing?</figcaption>
     </figure>
   </div>
-  <p>I use EEG, tables and graphs because I can control the full experiment there, from data to evaluation.</p>
+  <p>I work with EEG, tables and graphs, where one person can run controlled experiments end to end.</p>
 </section>
 
 <section>
   <h2>Selected work</h2>
   <!-- SELECTED:START -->
 <article class="paper">
-  <img src="assets/img/papers/jepa-pfn.png" alt="Accuracy along fine-tuning on TabArena classification: the JEPA model starts ahead of the data-space model and the two converge" loading="lazy">
+  <img src="assets/img/papers/delta-sampling.png" alt="DELTA sampling: masked text tokens are filled in step by step by a language diffusion model, given EEG tokens" loading="lazy">
   <div>
-    <h3><a href="https://arxiv.org/abs/2609.25541">A JEPA Recipe for Tabular Foundation Models</a></h3>
-    <p class="authors"><strong>Mingyu Jeon</strong>, Suwan Cho, Jae Young Suh</p>
-    <p class="venue"><em>arXiv preprint</em>, 2026. Under review. <a href="https://arxiv.org/abs/2609.25541">[arXiv]</a> <a href="https://github.com/fbdeme/jepa-pfn">[code]</a></p>
-    <p class="finding">Pretraining a tabular model to predict representations gives it a better start: early in fine-tuning it leads on every seed and benchmark group. After convergence the gap shrinks to about the spread across seeds.</p>
-  </div>
-</article>
-<article class="paper">
-  <img src="assets/img/papers/eeg-fm-audit.png" alt="Test AUROC by probed layer: the randomly initialised encoder stays above the pretrained one" loading="lazy">
-  <div>
-    <h3><a href="https://github.com/fbdeme/eeg-fm-controlled-audit">Are EEG Foundation Models Worth It? A Controlled, Multi-Seed Audit</a></h3>
-    <p class="authors"><strong>Mingyu Jeon</strong>, Suwan Cho, Jae Young Suh</p>
-    <p class="venue"><em>NeurIPS Workshop on Foundation Models for Temporal Systems</em>, 2026. <a href="https://github.com/fbdeme/eeg-fm-controlled-audit">[code]</a></p>
-    <p class="finding">With matched controls, much of the reported gain disappears. A simple band-power baseline beats every frozen model on emotion and motor imagery, and only 5 of 30 fine-tuning comparisons show a clear gain from pretraining.</p>
+    <h3><a href="https://doi.org/10.1109/ICASSP55912.2026.11463836">DELTA: Language Diffusion-Based EEG-to-Text Architecture</a></h3>
+    <p class="authors"><strong>Mingyu Jeon</strong>, Hyobin Kim, HaYoung Oh</p>
+    <p class="venue"><em>IEEE ICASSP</em>, 2026. <a href="https://doi.org/10.1109/ICASSP55912.2026.11463836">[DOI]</a> <a href="https://github.com/fbdeme/DELTA-Language-Diffusion-based-EEG-to-Text-Architecture">[code]</a></p>
+    <p class="finding">Treating EEG-to-text as restoring masked text, instead of writing it word by word, improves semantic alignment by up to 5.37 points over autoregressive decoding on the ZuCo reading dataset.</p>
+    <p class="related">Related: <a href="https://arxiv.org/abs/2511.21746">DELTA, workshop version</a>. <em>NeurIPS Workshop on Foundation Models for the Brain and Body</em>, 2025. Travel Award.</p>
   </div>
 </article>
 <article class="paper">
@@ -96,12 +88,12 @@
   </div>
 </article>
 <article class="paper">
-  <img src="assets/img/papers/fomc-audit.png" alt="Vote tallies across 18 simulated draws of one meeting; the real vote, 9 to 3, came up in 3 of them" loading="lazy">
+  <img src="assets/img/papers/eeg-fm-audit.png" alt="Test AUROC by probed layer: the randomly initialised encoder stays above the pretrained one" loading="lazy">
   <div>
-    <h3><a href="https://openreview.net/forum?id=0jMSMrMBO0">Auditing Process-Level Validity in LLM-Based Social Simulation: A Case Study of the FOMC</a></h3>
-    <p class="authors">Jae Young Suh, <strong>Mingyu Jeon</strong>, Seong-Hoon Kim, Kyoungsun Park</p>
-    <p class="venue"><em>NeurIPS Workshop SocialAgent</em>, 2026. <a href="https://openreview.net/forum?id=0jMSMrMBO0">[paper]</a></p>
-    <p class="finding">A simulated committee can reach the real decision and still get individual votes wrong. Agreement at one level is weak evidence about the other levels.</p>
+    <h3><a href="https://github.com/fbdeme/eeg-fm-controlled-audit">Are EEG Foundation Models Worth It? A Controlled, Multi-Seed Audit</a></h3>
+    <p class="authors"><strong>Mingyu Jeon</strong>, Suwan Cho, Jae Young Suh</p>
+    <p class="venue"><em>NeurIPS Workshop on Foundation Models for Temporal Systems</em>, 2026. <a href="https://github.com/fbdeme/eeg-fm-controlled-audit">[code]</a></p>
+    <p class="finding">With matched controls, much of the reported gain disappears. A simple band-power baseline beats every frozen model on emotion and motor imagery, and only 5 of 30 fine-tuning comparisons show a clear gain from pretraining.</p>
   </div>
 </article>
     <!-- SELECTED:END -->
@@ -113,16 +105,22 @@
 <h3 class="year">2026</h3>
 <ul class="entries">
 <li class="entry">
+  <p class="title"><a href="https://arxiv.org/abs/2609.25541">A JEPA Recipe for Tabular Foundation Models</a></p>
+  <p class="authors"><strong>Mingyu Jeon</strong>, Suwan Cho, Jae Young Suh</p>
+  <p class="venue"><em>arXiv preprint</em>, 2026. Under review. <a href="https://arxiv.org/abs/2609.25541">[arXiv]</a> <a href="https://github.com/fbdeme/jepa-pfn">[code]</a></p>
+  <p class="finding">Pretraining a tabular model to predict representations gives it a better start: early in fine-tuning it leads on every seed and benchmark group. After convergence the gap shrinks to about the spread across seeds.</p>
+</li>
+<li class="entry">
   <p class="title"><a href="https://arxiv.org/abs/2606.29399">LLM-Guided Planning for Multi-hop Reasoning over Multimodal Nuclear Regulatory Documents</a></p>
   <p class="authors"><strong>Mingyu Jeon</strong>, Bokyeong Kim, Suwan Cho, Jae Young Suh, Yonggyun Yu</p>
   <p class="venue"><em>ICML Workshop on Agents in the Wild</em>, 2026. Equal contribution with Bokyeong Kim. <a href="https://arxiv.org/abs/2606.29399">[arXiv]</a> <a href="https://openreview.net/forum?id=TH5RyVy3dP">[paper]</a></p>
   <p class="finding">Choosing the next passage from the evidence so far is what matters: 81.5% accuracy against 43.5% on the same document tree without it.</p>
 </li>
 <li class="entry">
-  <p class="title">EEG-to-Text as Restoration: A Discrete Diffusion Framework for Robust BCI</p>
-  <p class="authors"><strong>Mingyu Jeon</strong>, Hyobin Kim</p>
-  <p class="venue"><em>IEEE ICASSP</em>, 2026. <a href="https://github.com/fbdeme/DELTA-Language-Diffusion-based-EEG-to-Text-Architecture">[code]</a></p>
-  <p class="related">Related: <a href="https://arxiv.org/abs/2511.21746">DELTA: Language Diffusion-based EEG-to-Text Architecture</a>. <em>NeurIPS Workshop on Foundation Models for the Brain and Body</em>, 2025. Travel Award.</p>
+  <p class="title"><a href="https://openreview.net/forum?id=0jMSMrMBO0">Auditing Process-Level Validity in LLM-Based Social Simulation: A Case Study of the FOMC</a></p>
+  <p class="authors">Jae Young Suh, <strong>Mingyu Jeon</strong>, Seong-Hoon Kim, Kyoungsun Park</p>
+  <p class="venue"><em>NeurIPS Workshop SocialAgent</em>, 2026. <a href="https://openreview.net/forum?id=0jMSMrMBO0">[paper]</a></p>
+  <p class="finding">A simulated committee can reach the real decision and still get individual votes wrong. Agreement at one level is weak evidence about the other levels.</p>
 </li>
 </ul>
 <h3 class="year">2025</h3>

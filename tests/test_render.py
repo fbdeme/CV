@@ -10,34 +10,35 @@ SEL, OTH = r.render_selected(D), r.render_others(D)
 
 def test_selected_order_and_parts():
     titles = re.findall(r"<h3>(.*?)</h3>", SEL, re.S)
-    assert [re.sub("<.*?>", "", t)[:12] for t in titles] == ["A JEPA Recip", "Are EEG Foun", "SimulacraBen", "Auditing Pro"]
-    assert SEL.count('<article class="paper">') == SEL.count('class="finding"') == SEL.count("<img ") == 4
+    assert [re.sub("<.*?>", "", t)[:12] for t in titles] == ["DELTA: Langu", "SimulacraBen", "Are EEG Foun"]
+    assert SEL.count('<article class="paper">') == SEL.count('class="finding"') == SEL.count("<img ") == 3
     assert SEL.count("<article") == SEL.count("</article>")
 
 
 def test_title_links_to_first_archive():
-    assert '<h3><a href="https://arxiv.org/abs/2609.25541">A JEPA Recipe' in SEL
+    assert '<h3><a href="https://doi.org/10.1109/ICASSP55912.2026.11463836">DELTA' in SEL
     # no archive: fall back to the code repository
     assert '<h3><a href="https://github.com/fbdeme/eeg-fm-controlled-audit">Are EEG' in SEL
 
 
 def test_others_years_descending_without_selected_or_images():
     assert re.findall(r'<h3 class="year">(\d+)</h3>', OTH) == ["2026", "2025", "2024", "2023"]
-    assert "JEPA Recipe" not in OTH and "<img" not in OTH
-    assert OTH.count('<li class="entry">') == 8
+    assert "SimulacraBench" not in OTH and "<img" not in OTH
+    assert OTH.count('<li class="entry">') == 9
     assert OTH.count("<ul") == OTH.count("</ul>")
 
 
 def test_related_versions_stay_listed():
-    for t in ("DELTA: Language", "Mimicking Human Emotions", "How Far Can LLMs"):
+    assert "DELTA, workshop version" in SEL and "HaYoung Oh" in SEL
+    for t in ("A JEPA Recipe", "Mimicking Human Emotions", "How Far Can LLMs"):
         assert t in OTH
-    assert OTH.count('class="related"') == 1
+    assert SEL.count('class="related"') == 1
 
 
 def test_no_badges_and_plain_notes():
     assert "badge" not in SEL + OTH
     assert "<em>NeurIPS Workshop on Foundation Models for Temporal Systems</em>, 2026" in SEL
-    assert "Grand Prize, oral and poster" in SEL and "Under review" in SEL and "Travel Award" in OTH
+    assert "Grand Prize, oral and poster" in SEL and "Under review" in OTH and "Travel Award" in SEL
 
 
 def test_optional_fields_are_omitted_when_missing():
