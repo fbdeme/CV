@@ -129,6 +129,11 @@
       "@id": "agent:yonggyun-yu",
       "@type": "Agent",
       "name": "Yonggyun Yu"
+    },
+    {
+      "@id": "agent:hayoung-oh",
+      "@type": "Agent",
+      "name": "HaYoung Oh"
     }
   ],
   "venues": [
@@ -301,7 +306,7 @@
           ]
         }
       ],
-      "selected": 3,
+      "selected": 2,
       "finding": "We pretrained tabular foundation models further on public surveys and fine-tuned them on each questionnaire. They ranked first at predicting held-out answers in unreleased UNHCR, UNICEF and World Bank surveys."
     },
     {
@@ -335,7 +340,7 @@
           "archives": []
         }
       ],
-      "selected": 2,
+      "selected": 3,
       "finding": "With matched controls, much of the reported gain disappears. A simple band-power baseline beats every frozen model on emotion and motor imagery, and only 5 of 30 fine-tuning comparisons show a clear gain from pretraining.",
       "thumbnailAlt": "Test AUROC by probed layer: the randomly initialised encoder stays above the pretrained one"
     },
@@ -377,7 +382,6 @@
           "note": "Under review"
         }
       ],
-      "selected": 1,
       "finding": "Pretraining a tabular model to predict representations gives it a better start: early in fine-tuning it leads on every seed and benchmark group. After convergence the gap shrinks to about the spread across seeds.",
       "thumbnailAlt": "Accuracy along fine-tuning on TabArena classification: the JEPA model starts ahead of the data-space model and the two converge"
     },
@@ -457,7 +461,6 @@
           ]
         }
       ],
-      "selected": 4,
       "finding": "A simulated committee can reach the real decision and still get individual votes wrong. Agreement at one level is weak evidence about the other levels.",
       "thumbnailAlt": "Vote tallies across 18 simulated draws of one meeting; the real vote, 9 to 3, came up in 3 of them"
     },
@@ -472,7 +475,7 @@
         "agent:mingyu-jeon",
         "agent:hyobin-kim"
       ],
-      "thumbnail": "assets/img/papers/delta.png",
+      "thumbnail": "assets/img/papers/delta-sampling.png",
       "code": {
         "@id": "repo:delta",
         "@type": "CodeRepository",
@@ -482,18 +485,29 @@
         {
           "@id": "paper:icassp2026-eeg",
           "@type": "Manifestation",
-          "title": "EEG-to-Text as Restoration: A Discrete Diffusion Framework for Robust BCI",
+          "title": "DELTA: Language Diffusion-Based EEG-to-Text Architecture",
           "presentedAt": "venue:icassp-2026",
           "year": 2026,
           "badges": [
             "ICASSP"
           ],
-          "archives": []
+          "archives": [
+            {
+              "type": "doi",
+              "id": "10.1109/ICASSP55912.2026.11463836",
+              "url": "https://doi.org/10.1109/ICASSP55912.2026.11463836"
+            }
+          ],
+          "authors": [
+            "agent:mingyu-jeon",
+            "agent:hyobin-kim",
+            "agent:hayoung-oh"
+          ]
         },
         {
           "@id": "paper:neurips2025-delta",
           "@type": "Manifestation",
-          "title": "DELTA: Language Diffusion-based EEG-to-Text Architecture",
+          "title": "DELTA, workshop version",
           "presentedAt": "venue:neurips-ws-brainbodyfm-2025",
           "year": 2025,
           "badges": [
@@ -514,7 +528,10 @@
           ],
           "note": "Travel Award"
         }
-      ]
+      ],
+      "selected": 1,
+      "finding": "Treating EEG-to-text as restoring masked text, instead of writing it word by word, improves semantic alignment by up to 5.37 points over autoregressive decoding on the ZuCo reading dataset.",
+      "thumbnailAlt": "DELTA sampling: masked text tokens are filled in step by step by a language diffusion model, given EEG tokens"
     },
     {
       "@id": "work:llm-negotiation",
