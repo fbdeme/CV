@@ -1,18 +1,18 @@
 {
   "name": "Mingyu Jeon",
   "name_ko": "전민규",
-  "role": "AI Research Engineer",
-  "affiliation": "AIO2O Inc.",
-  "affiliation_secondary": "Founder, DE Lab (ModuLabs)",
+  "role": "AI Researcher",
+  "affiliation": "INTERX",
+  "affiliation_secondary": "SAPIENSQ (part-time)",
   "email": "jkmcoma7@gmail.com",
   "photo": "assets/img/prof_pic.jpg",
-  "bio": "I am a Research Engineer at <strong>AIO2O</strong> and the Founder of <strong>DE Lab (ModuLabs)</strong>. I received my M.S. in Business IT from <strong>Kookmin University</strong>. My research lies at the intersection of <strong>Large Language Models</strong> and <strong>Graph Machine Learning</strong>, with applications in Medical AI, Automated Negotiation, and Knowledge Graphs.",
+  "bio": "I am an AI Researcher at <strong>INTERX</strong>, and I also work part-time with <strong>SAPIENSQ</strong>. I received my M.S. in Business IT from <strong>Kookmin University</strong>. I study <strong>representation learning</strong>: when learned representations capture the real structure of the data, and why different models converge to similar ones. I test these questions on EEG and tabular foundation models, with controlled, multi-seed evaluation.",
   "research_interests": [
-    "Large Language Models (LLMs)",
-    "Graph Machine Learning",
-    "Medical AI (EEG & Text)",
-    "Automated Negotiation",
-    "Knowledge Graphs & RAG"
+    "Representation Learning",
+    "Self-supervised Learning (JEPA)",
+    "EEG Foundation Models",
+    "Tabular Foundation Models",
+    "Rigorous Model Evaluation"
   ],
   "links": {
     "google_scholar": "https://scholar.google.com/citations?user=yOBj1nEAAAAJ",
@@ -26,16 +26,22 @@
   "orcid": "0009-0007-3360-8206",
   "experience": [
     {
-      "title": "AI Research Engineer",
-      "organization": "AIO2O Inc.",
-      "period": "2024.07 - Present",
-      "description": "Negotiation Strategy Engine for B2B commerce (KT Commerce). Automated marketing content generation (DB Insurance)."
+      "title": "AI Researcher",
+      "organization": "INTERX, GenAI Team",
+      "period": "2026.05 - Present",
+      "description": "Ontology and knowledge-graph tools, and LLM serving."
     },
     {
-      "title": "Founder & Research Lead",
-      "organization": "DE Lab (ModuLabs)",
-      "period": "2024.12 - Present",
-      "description": "Leading Graph ML & LLM research. Published at NeurIPS/CIKM workshops."
+      "title": "AI Researcher (part-time)",
+      "organization": "SAPIENSQ",
+      "period": "2026.08 - Present",
+      "description": "LLM-based simulation of decision-making, and tabular foundation models for survey prediction."
+    },
+    {
+      "title": "AI Research Engineer",
+      "organization": "AIO2O Inc.",
+      "period": "2024.07 - 2026.05",
+      "description": "Negotiation Strategy Engine for B2B commerce (KT Commerce). Automated marketing content generation (DB Insurance)."
     }
   ],
   "education": [
@@ -50,6 +56,25 @@
       "institution": "Academic Credit Bank System",
       "period": "2020.03 - 2022.02",
       "gpa": "4.2/4.5"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Grand Prize",
+      "event": "SimulacraBench, NeurIPS 2026 Competition",
+      "date": "2026.12",
+      "url": "https://simulacrabench.org/",
+      "team": [
+        "Jaeyoung Suh",
+        "Mingyu Jeon",
+        "Seong-Hoon Kim",
+        "Kyoungsun Park"
+      ]
+    },
+    {
+      "title": "Travel Award",
+      "event": "NeurIPS 2025 Workshop on Foundation Models for the Brain and Body",
+      "date": "2025.12"
     }
   ]
 }

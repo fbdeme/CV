@@ -16,7 +16,6 @@
     "partOf": "schema:isPartOf",
     "relatedTo": "schema:relatedLink"
   },
-
   "topics": [
     {
       "@id": "topic:medical-ai",
@@ -29,46 +28,109 @@
       "@type": "Topic",
       "name": "LLM Negotiation & Commerce",
       "description": "Strategic dialogue and behavioral simulation of LLMs in negotiation scenarios",
-      "relatedTo": ["topic:conversational-agents"]
+      "relatedTo": [
+        "topic:conversational-agents"
+      ]
     },
     {
       "@id": "topic:knowledge-graph",
       "@type": "Topic",
       "name": "Knowledge Graph & QA",
       "description": "Graph-based reasoning and question answering over knowledge graphs",
-      "relatedTo": ["topic:schema-matching"]
+      "relatedTo": [
+        "topic:schema-matching"
+      ]
     },
     {
       "@id": "topic:schema-matching",
       "@type": "Topic",
       "name": "Schema Matching & Data Integration",
       "description": "KG-augmented schema alignment for heterogeneous data systems",
-      "relatedTo": ["topic:knowledge-graph"]
+      "relatedTo": [
+        "topic:knowledge-graph"
+      ]
     },
     {
       "@id": "topic:conversational-agents",
       "@type": "Topic",
       "name": "Conversational Agents",
       "description": "Emotion-aware and proactive dialogue systems",
-      "relatedTo": ["topic:llm-negotiation"]
+      "relatedTo": [
+        "topic:llm-negotiation"
+      ]
     },
     {
       "@id": "topic:text-summarization",
       "@type": "Topic",
       "name": "Text Summarization",
       "description": "Semantic pre-training methods for improving text summarization quality"
+    },
+    {
+      "@id": "topic:representation-learning",
+      "@type": "Topic",
+      "name": "Representation Learning",
+      "description": "What learned representations capture, tested on EEG and tabular foundation models"
+    },
+    {
+      "@id": "topic:social-simulation",
+      "@type": "Topic",
+      "name": "LLM Social Simulation",
+      "description": "Validity of persona-grounded LLM simulations"
     }
   ],
-
   "agents": [
-    { "@id": "agent:mingyu-jeon", "@type": "Agent", "name": "Mingyu Jeon", "self": true },
-    { "@id": "agent:hyobin-kim", "@type": "Agent", "name": "Hyobin Kim" },
-    { "@id": "agent:jaeyoung-suh", "@type": "Agent", "name": "Jaeyoung Suh" },
-    { "@id": "agent:suwan-cho", "@type": "Agent", "name": "Suwan Cho" },
-    { "@id": "agent:dohyeon-kim", "@type": "Agent", "name": "Dohyeon Kim" },
-    { "@id": "agent:namgyu-kim", "@type": "Agent", "name": "Namgyu Kim" }
+    {
+      "@id": "agent:mingyu-jeon",
+      "@type": "Agent",
+      "name": "Mingyu Jeon",
+      "self": true
+    },
+    {
+      "@id": "agent:hyobin-kim",
+      "@type": "Agent",
+      "name": "Hyobin Kim"
+    },
+    {
+      "@id": "agent:jaeyoung-suh",
+      "@type": "Agent",
+      "name": "Jaeyoung Suh"
+    },
+    {
+      "@id": "agent:suwan-cho",
+      "@type": "Agent",
+      "name": "Suwan Cho"
+    },
+    {
+      "@id": "agent:dohyeon-kim",
+      "@type": "Agent",
+      "name": "Dohyeon Kim"
+    },
+    {
+      "@id": "agent:namgyu-kim",
+      "@type": "Agent",
+      "name": "Namgyu Kim"
+    },
+    {
+      "@id": "agent:seong-hoon-kim",
+      "@type": "Agent",
+      "name": "Seong-Hoon Kim"
+    },
+    {
+      "@id": "agent:kyoungsun-park",
+      "@type": "Agent",
+      "name": "Kyoungsun Park"
+    },
+    {
+      "@id": "agent:bokyeong-kim",
+      "@type": "Agent",
+      "name": "Bokyeong Kim"
+    },
+    {
+      "@id": "agent:yonggyun-yu",
+      "@type": "Agent",
+      "name": "Yonggyun Yu"
+    }
   ],
-
   "venues": [
     {
       "@id": "venue:icassp-2026",
@@ -157,16 +219,189 @@
       "fullName": "Smart Media Journal",
       "year": 2023,
       "tier": "journal-domestic"
+    },
+    {
+      "@id": "venue:neurips-ws-fmts-2026",
+      "@type": "Venue",
+      "name": "NeurIPS WS FMTS",
+      "fullName": "NeurIPS Workshop on Foundation Models for Temporal Systems: From Forecasting to World Modeling",
+      "year": 2026,
+      "tier": "workshop"
+    },
+    {
+      "@id": "venue:neurips-ws-socialagent-2026",
+      "@type": "Venue",
+      "name": "NeurIPS WS SocialAgent",
+      "fullName": "SocialAgent Workshop at NeurIPS 2026",
+      "year": 2026,
+      "tier": "workshop"
+    },
+    {
+      "@id": "venue:icml-ws-aiwild-2026",
+      "@type": "Venue",
+      "name": "ICML WS AIWILD",
+      "fullName": "Second Workshop on Agents in the Wild: Safety, Security, and Beyond at ICML 2026",
+      "year": 2026,
+      "tier": "workshop"
     }
   ],
-
   "works": [
+    {
+      "@id": "work:eeg-fm-audit",
+      "@type": "Work",
+      "label": "EEG Foundation Model Audit",
+      "topics": [
+        "topic:representation-learning"
+      ],
+      "contributors": [
+        "agent:mingyu-jeon",
+        "agent:suwan-cho",
+        "agent:jaeyoung-suh"
+      ],
+      "thumbnail": "assets/img/papers/eeg-fm-audit.png",
+      "code": {
+        "@id": "repo:eeg-fm-audit",
+        "@type": "CodeRepository",
+        "url": "https://github.com/fbdeme/eeg-fm-controlled-audit"
+      },
+      "manifestations": [
+        {
+          "@id": "paper:fmts2026-eeg-audit",
+          "@type": "Manifestation",
+          "title": "Are EEG Foundation Models Worth It? A Controlled, Multi-Seed Audit",
+          "presentedAt": "venue:neurips-ws-fmts-2026",
+          "year": 2026,
+          "badges": [
+            "NeurIPS"
+          ],
+          "archives": []
+        }
+      ]
+    },
+    {
+      "@id": "work:jepa-pfn",
+      "@type": "Work",
+      "label": "JEPA for Tabular Foundation Models",
+      "topics": [
+        "topic:representation-learning"
+      ],
+      "contributors": [
+        "agent:mingyu-jeon",
+        "agent:suwan-cho",
+        "agent:jaeyoung-suh"
+      ],
+      "thumbnail": "assets/img/papers/jepa-pfn.png",
+      "code": {
+        "@id": "repo:jepa-pfn",
+        "@type": "CodeRepository",
+        "url": "https://github.com/fbdeme/jepa-pfn"
+      },
+      "manifestations": [
+        {
+          "@id": "paper:arxiv2026-jepa-pfn",
+          "@type": "Manifestation",
+          "title": "A JEPA Recipe for Tabular Foundation Models",
+          "presentedAt": "venue:arxiv",
+          "year": 2026,
+          "badges": [
+            "Under review"
+          ],
+          "archives": [
+            {
+              "type": "arxiv",
+              "id": "2609.25541",
+              "url": "https://arxiv.org/abs/2609.25541"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "work:nuclear-planning",
+      "@type": "Work",
+      "label": "LLM-Guided Planning over Documents",
+      "topics": [
+        "topic:knowledge-graph"
+      ],
+      "contributors": [
+        "agent:mingyu-jeon",
+        "agent:bokyeong-kim",
+        "agent:suwan-cho",
+        "agent:jaeyoung-suh",
+        "agent:yonggyun-yu"
+      ],
+      "thumbnail": "assets/img/papers/nuclear-planning.png",
+      "manifestations": [
+        {
+          "@id": "paper:aiwild2026-nuclear",
+          "@type": "Manifestation",
+          "title": "LLM-Guided Planning for Multi-hop Reasoning over Multimodal Nuclear Regulatory Documents",
+          "presentedAt": "venue:icml-ws-aiwild-2026",
+          "year": 2026,
+          "badges": [
+            "ICML",
+            "Co-first author"
+          ],
+          "archives": [
+            {
+              "type": "arxiv",
+              "id": "2606.29399",
+              "url": "https://arxiv.org/abs/2606.29399"
+            },
+            {
+              "type": "openreview",
+              "id": "TH5RyVy3dP",
+              "url": "https://openreview.net/forum?id=TH5RyVy3dP"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "work:fomc-audit",
+      "@type": "Work",
+      "label": "Auditing LLM Social Simulation",
+      "topics": [
+        "topic:social-simulation"
+      ],
+      "contributors": [
+        "agent:jaeyoung-suh",
+        "agent:mingyu-jeon",
+        "agent:seong-hoon-kim",
+        "agent:kyoungsun-park"
+      ],
+      "thumbnail": "assets/img/papers/fomc-audit.png",
+      "manifestations": [
+        {
+          "@id": "paper:socialagent2026-fomc",
+          "@type": "Manifestation",
+          "title": "Auditing Process-Level Validity in LLM-Based Social Simulation: A Case Study of the FOMC",
+          "presentedAt": "venue:neurips-ws-socialagent-2026",
+          "year": 2026,
+          "badges": [
+            "NeurIPS"
+          ],
+          "archives": [
+            {
+              "type": "openreview",
+              "id": "0jMSMrMBO0",
+              "url": "https://openreview.net/forum?id=0jMSMrMBO0"
+            }
+          ]
+        }
+      ]
+    },
     {
       "@id": "work:eeg-to-text",
       "@type": "Work",
       "label": "EEG-to-Text Research",
-      "topics": ["topic:medical-ai"],
-      "contributors": ["agent:mingyu-jeon", "agent:hyobin-kim"],
+      "topics": [
+        "topic:medical-ai"
+      ],
+      "contributors": [
+        "agent:mingyu-jeon",
+        "agent:hyobin-kim"
+      ],
       "thumbnail": "assets/img/papers/delta.png",
       "code": {
         "@id": "repo:delta",
@@ -180,7 +415,9 @@
           "title": "EEG-to-Text as Restoration: A Discrete Diffusion Framework for Robust BCI",
           "presentedAt": "venue:icassp-2026",
           "year": 2026,
-          "badges": ["ICASSP"],
+          "badges": [
+            "ICASSP"
+          ],
           "archives": []
         },
         {
@@ -189,10 +426,21 @@
           "title": "DELTA: Language Diffusion-based EEG-to-Text Architecture",
           "presentedAt": "venue:neurips-ws-brainbodyfm-2025",
           "year": 2025,
-          "badges": ["NeurIPS", "Travel Award"],
+          "badges": [
+            "NeurIPS",
+            "Travel Award"
+          ],
           "archives": [
-            { "type": "arxiv", "id": "2511.21746", "url": "https://arxiv.org/abs/2511.21746" },
-            { "type": "openreview", "id": "Hw3wWRyLs4", "url": "https://openreview.net/forum?id=Hw3wWRyLs4" }
+            {
+              "type": "arxiv",
+              "id": "2511.21746",
+              "url": "https://arxiv.org/abs/2511.21746"
+            },
+            {
+              "type": "openreview",
+              "id": "Hw3wWRyLs4",
+              "url": "https://openreview.net/forum?id=Hw3wWRyLs4"
+            }
           ]
         }
       ]
@@ -201,8 +449,15 @@
       "@id": "work:llm-negotiation",
       "@type": "Work",
       "label": "LLM Negotiation Behavior",
-      "topics": ["topic:llm-negotiation"],
-      "contributors": ["agent:mingyu-jeon", "agent:jaeyoung-suh", "agent:suwan-cho", "agent:dohyeon-kim"],
+      "topics": [
+        "topic:llm-negotiation"
+      ],
+      "contributors": [
+        "agent:mingyu-jeon",
+        "agent:jaeyoung-suh",
+        "agent:suwan-cho",
+        "agent:dohyeon-kim"
+      ],
       "thumbnail": "assets/img/papers/negotiation.jpg",
       "code": {
         "@id": "repo:negotiation",
@@ -214,24 +469,42 @@
           "@id": "paper:neurips2024-negotiation",
           "@type": "Manifestation",
           "title": "Mimicking Human Emotions: Persona-Driven Behavior of LLMs in the Buy-and-Sell Negotiation Game",
-          "authors": ["agent:mingyu-jeon", "agent:jaeyoung-suh"],
+          "authors": [
+            "agent:mingyu-jeon",
+            "agent:jaeyoung-suh"
+          ],
           "presentedAt": "venue:neurips-ws-langame-2024",
           "year": 2024,
-          "badges": ["NeurIPS"],
+          "badges": [
+            "NeurIPS"
+          ],
           "archives": [
-            { "type": "openreview", "id": "j7RkeNqSDo", "url": "https://openreview.net/forum?id=j7RkeNqSDo" }
+            {
+              "type": "openreview",
+              "id": "j7RkeNqSDo",
+              "url": "https://openreview.net/forum?id=j7RkeNqSDo"
+            }
           ]
         },
         {
           "@id": "paper:arxiv2025-negotiation",
           "@type": "Manifestation",
           "title": "How Far Can LLMs Emulate Human Behavior?: A Strategic Analysis via the Buy-and-Sell Negotiation Game",
-          "authors": ["agent:mingyu-jeon", "agent:jaeyoung-suh", "agent:suwan-cho", "agent:dohyeon-kim"],
+          "authors": [
+            "agent:mingyu-jeon",
+            "agent:jaeyoung-suh",
+            "agent:suwan-cho",
+            "agent:dohyeon-kim"
+          ],
           "presentedAt": "venue:arxiv",
           "year": 2025,
           "badges": [],
           "archives": [
-            { "type": "arxiv", "id": "2511.17990", "url": "https://arxiv.org/abs/2511.17990" }
+            {
+              "type": "arxiv",
+              "id": "2511.17990",
+              "url": "https://arxiv.org/abs/2511.17990"
+            }
           ]
         }
       ]
@@ -240,8 +513,14 @@
       "@id": "work:kgqa",
       "@type": "Work",
       "label": "Knowledge Graph Question Answering",
-      "topics": ["topic:knowledge-graph"],
-      "contributors": ["agent:mingyu-jeon", "agent:suwan-cho", "agent:jaeyoung-suh"],
+      "topics": [
+        "topic:knowledge-graph"
+      ],
+      "contributors": [
+        "agent:mingyu-jeon",
+        "agent:suwan-cho",
+        "agent:jaeyoung-suh"
+      ],
       "thumbnail": "assets/img/papers/ppoga.png",
       "manifestations": [
         {
@@ -250,9 +529,16 @@
           "title": "PPoGA: Predictive Plan-on-Graph with Action for Knowledge Graph Question Answering",
           "presentedAt": "venue:cikm-ws-gmllm-2025",
           "year": 2025,
-          "badges": ["CIKM", "Oral"],
+          "badges": [
+            "CIKM",
+            "Oral"
+          ],
           "archives": [
-            { "type": "arxiv", "id": "2602.00007", "url": "https://arxiv.org/abs/2602.00007" }
+            {
+              "type": "arxiv",
+              "id": "2602.00007",
+              "url": "https://arxiv.org/abs/2602.00007"
+            }
           ]
         }
       ]
@@ -261,8 +547,14 @@
       "@id": "work:schema-matching",
       "@type": "Work",
       "label": "Schema Matching on Graph",
-      "topics": ["topic:schema-matching"],
-      "contributors": ["agent:mingyu-jeon", "agent:jaeyoung-suh", "agent:suwan-cho"],
+      "topics": [
+        "topic:schema-matching"
+      ],
+      "contributors": [
+        "agent:mingyu-jeon",
+        "agent:jaeyoung-suh",
+        "agent:suwan-cho"
+      ],
       "thumbnail": "assets/img/papers/smog.png",
       "manifestations": [
         {
@@ -273,7 +565,11 @@
           "year": 2025,
           "badges": [],
           "archives": [
-            { "type": "arxiv", "id": "2511.20285", "url": "https://arxiv.org/abs/2511.20285" }
+            {
+              "type": "arxiv",
+              "id": "2511.20285",
+              "url": "https://arxiv.org/abs/2511.20285"
+            }
           ]
         }
       ]
@@ -282,8 +578,13 @@
       "@id": "work:emotion-agent",
       "@type": "Work",
       "label": "Emotion-Aware Conversational Agents",
-      "topics": ["topic:conversational-agents"],
-      "contributors": ["agent:jaeyoung-suh", "agent:mingyu-jeon"],
+      "topics": [
+        "topic:conversational-agents"
+      ],
+      "contributors": [
+        "agent:jaeyoung-suh",
+        "agent:mingyu-jeon"
+      ],
       "thumbnail": "assets/img/papers/emotion-agent.png",
       "manifestations": [
         {
@@ -292,9 +593,16 @@
           "title": "A Modular Prototype of Emotion-Aware Proactive Conversational Agents",
           "presentedAt": "venue:cikm-ws-proactllm-2025",
           "year": 2025,
-          "badges": ["CIKM", "Oral"],
+          "badges": [
+            "CIKM",
+            "Oral"
+          ],
           "archives": [
-            { "type": "engrxiv", "id": "5993", "url": "https://engrxiv.org/preprint/view/5993" }
+            {
+              "type": "engrxiv",
+              "id": "5993",
+              "url": "https://engrxiv.org/preprint/view/5993"
+            }
           ]
         }
       ]
@@ -303,8 +611,13 @@
       "@id": "work:text-summarization",
       "@type": "Work",
       "label": "Semantic Pre-training for Text Summarization",
-      "topics": ["topic:text-summarization"],
-      "contributors": ["agent:mingyu-jeon", "agent:namgyu-kim"],
+      "topics": [
+        "topic:text-summarization"
+      ],
+      "contributors": [
+        "agent:mingyu-jeon",
+        "agent:namgyu-kim"
+      ],
       "thumbnail": "assets/img/papers/summarization.png",
       "manifestations": [
         {
@@ -313,10 +626,20 @@
           "title": "텍스트 요약 품질 향상을 위한 의미적 사전학습 방법론",
           "presentedAt": "venue:smart-media-journal",
           "year": 2023,
-          "badges": ["Domestic"],
+          "badges": [
+            "Domestic"
+          ],
           "archives": [
-            { "type": "paper", "id": "KCI:ART002972222", "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002972222" },
-            { "type": "doi", "id": "10.30693/SMJ.2023.12.5.17", "url": "https://doi.org/10.30693/SMJ.2023.12.5.17" }
+            {
+              "type": "paper",
+              "id": "KCI:ART002972222",
+              "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002972222"
+            },
+            {
+              "type": "doi",
+              "id": "10.30693/SMJ.2023.12.5.17",
+              "url": "https://doi.org/10.30693/SMJ.2023.12.5.17"
+            }
           ]
         }
       ]
