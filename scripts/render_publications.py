@@ -14,6 +14,8 @@ ROOT = Path(__file__).parent.parent
 JSONLD_FILE = ROOT / "data" / "publications.jsonld"
 HTML_FILE = ROOT / "index.html"
 
+SELECTED_START = "<!-- SELECTED:START -->"
+SELECTED_END = "<!-- SELECTED:END -->"
 MARKER_START = "<!-- PUBLICATIONS:START -->"
 MARKER_END = "<!-- PUBLICATIONS:END -->"
 
@@ -36,202 +38,107 @@ def resolve_agents(agent_ids, agents_map, self_id="agent:mingyu-jeon"):
     return ", ".join(parts)
 
 
-def resolve_venue(venue_id, venues_map):
-    """Return (display_name, url_or_none) for a venue."""
-    venue = venues_map.get(venue_id, {})
-    name = venue.get("name", venue_id)
-    url = venue.get("url")
-    return name, url
+TIER_ORDER = {"conference": 0, "journal": 1, "journal-domestic": 1, "workshop": 2, "preprint": 3}
+ARCHIVE_LABELS = {"arxiv": "arXiv", "openreview": "paper", "engrxiv": "paper", "paper": "paper",
+                  "doi": "DOI", "abstract": "abstract"}
 
 
-def render_badges(badges):
-    parts = []
-    for b in badges:
-        cls = "badge"
-        bl = b.lower()
-        if "award" in bl:
-            cls += " award"
-        elif bl == "oral":
-            cls += " oral"
-        parts.append(f'<span class="{cls}">{escape(b)}</span>')
-    return "\n            ".join(parts)
+def _maps(ontology):
+    agents = {a["@id"]: a for a in ontology.get("agents", [])}
+    venues = {v["@id"]: v for v in ontology.get("venues", [])}
+    return agents, venues
 
 
-def render_archives(archives):
-    """Render [arXiv / paper / ...] link list."""
-    links = []
-    for a in archives:
-        label = a["type"]
-        if label == "openreview":
-            label = "paper"
-        elif label == "engrxiv":
-            label = "paper"
-        url = a["url"]
-        links.append(f'<a href="{url}">{escape(label)}</a>')
-    return links
+def _manifestations(work, venues):
+    """Sorted by venue tier, then year desc; first = primary."""
+    def key(m):
+        tier = venues.get(m.get("presentedAt", ""), {}).get("tier", "preprint")
+        return (TIER_ORDER.get(tier, 9), -m.get("year", 0))
+    return sorted(work.get("manifestations", []), key=key)
 
 
-def render_work(work, agents_map, venues_map):
-    """Render a single Work as an HTML table block."""
-    # Sort manifestations: conference > workshop > journal > preprint, then by year desc
-    # Use venue tier from venues_map for sorting
-    tier_order = {"conference": 0, "journal": 1, "journal-domestic": 1, "workshop": 2, "preprint": 3}
-
-    def manifestation_sort_key(m):
-        venue = venues_map.get(m.get("presentedAt", ""), {})
-        tier = venue.get("tier", "preprint")
-        return (tier_order.get(tier, 9), -(m.get("year", 0)))
-
-    manifestations = sorted(work.get("manifestations", []), key=manifestation_sort_key)
-
-    if not manifestations:
-        return ""
-
-    primary = manifestations[0]
-    others = manifestations[1:]
-
-    # Thumbnail
-    thumb = work.get("thumbnail")
-    if thumb:
-        img_html = f'<img src="{thumb}" alt="{escape(work.get("label", ""))}" width="160" height="120" class="paper-thumb">'
-    else:
-        label_text = escape(work.get("label", ""))
-        # Split label into two lines for placeholder
-        words = label_text.split()
-        mid = len(words) // 2
-        line1 = " ".join(words[:mid]) if mid > 0 else words[0] if words else ""
-        line2 = " ".join(words[mid:]) if mid > 0 else ""
-        placeholder_text = f"{line1}<br>{line2}" if line2 else line1
-        img_html = f'<div class="paper-img-placeholder">{placeholder_text}</div>'
-
-    # Primary manifestation
-    title = escape(primary.get("title", ""))
-    year = primary.get("year", "")
-
-    # Authors: use manifestation-level if present, else work-level
-    author_ids = primary.get("authors") or work.get("contributors", [])
-    authors_html = resolve_agents(author_ids, agents_map)
-
-    # Venue
-    venue_id = primary.get("presentedAt", "")
-    venue_name, venue_url = resolve_venue(venue_id, venues_map)
-    if venue_url:
-        venue_html = f'<a href="{venue_url}">{escape(venue_name)}</a>'
-    else:
-        venue_html = f'{escape(venue_name)}'
-
-    # Badges
-    badges_html = render_badges(primary.get("badges", []))
-
-    # Links: archives + code
-    links = render_archives(primary.get("archives", []))
+def _code_url(work):
     code = work.get("code")
-    if code:
-        code_url = code.get("url", "") if isinstance(code, dict) else code
-        links.append(f'<a href="{code_url}">code</a>')
-
-    links_html = " / ".join(links)
-
-    # Build primary HTML
-    html = f"""    <!-- Work: {escape(work.get("label", ""))} -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20" class="paper-group">
-    <tr>
-        <td width="25%" valign="middle" class="paper-img-cell">
-            {img_html}
-        </td>
-        <td width="75%" valign="top">
-            <span class="paper-title">{title}</span>
-            <br>
-            {authors_html}
-            <br>
-            <em>{venue_html}</em>, {year}
-            {badges_html}
-"""
-
-    if links_html:
-        html += f"            [{links_html}]\n"
-
-    # Related manifestations
-    for other in others:
-        o_title = escape(other.get("title", ""))
-        o_year = other.get("year", "")
-        o_author_ids = other.get("authors") or work.get("contributors", [])
-        o_authors_html = resolve_agents(o_author_ids, agents_map)
-        o_venue_id = other.get("presentedAt", "")
-        o_venue_name, o_venue_url = resolve_venue(o_venue_id, venues_map)
-        if o_venue_url:
-            o_venue_html = f'<a href="{o_venue_url}">{escape(o_venue_name)}</a>'
-        else:
-            o_venue_html = f'{escape(o_venue_name)}'
-
-        o_badges_html = render_badges(other.get("badges", []))
-        o_links = render_archives(other.get("archives", []))
-        o_links_html = " / ".join(o_links)
-
-        html += f"""            <p class="related-paper">
-                <span class="related-arrow">&rarr;</span>
-                {o_title}
-                <br>
-                {o_authors_html}
-                &mdash; <em>{o_venue_html}</em>, {o_year}
-                {o_badges_html}
-"""
-        if o_links_html:
-            html += f"                [{o_links_html}]\n"
-        html += "            </p>\n"
-
-    html += """        </td>
-    </tr>
-    </table>
-"""
-    return html
+    return (code.get("url", "") if isinstance(code, dict) else code) or ""
 
 
-def render_all(ontology):
-    """Render all works into HTML."""
-    # Build lookup maps
-    agents_map = {a["@id"]: a for a in ontology.get("agents", [])}
-    venues_map = {v["@id"]: v for v in ontology.get("venues", [])}
+def _venue_line(m, venues, links=""):
+    v = venues.get(m.get("presentedAt", ""), {})
+    name = v.get("displayName") or v.get("name") or m.get("presentedAt", "")
+    note = f" {escape(m['note'])}." if m.get("note") else ""
+    return f"<em>{escape(name)}</em>, {escape(str(m.get('year', '')))}.{note}" + (f" {links}" if links else "")
 
-    works = ontology.get("works", [])
 
-    # Sort works by latest manifestation year (descending)
-    def work_max_year(w):
-        years = [m.get("year", 0) for m in w.get("manifestations", [])]
-        return max(years) if years else 0
+def _link(url, text):
+    return f'<a href="{escape(url)}">{escape(text)}</a>'
 
-    works_sorted = sorted(works, key=work_max_year, reverse=True)
 
+def _detail(work, agents, venues, ms):
+    """Shared authors / venue / finding / related lines for one work."""
+    p = ms[0]
+    links = [_link(a["url"], f"[{ARCHIVE_LABELS.get(a['type'], a['type'])}]") for a in p.get("archives", [])]
+    if _code_url(work):
+        links.append(_link(_code_url(work), "[code]"))
+    out = [f'<p class="authors">{resolve_agents(p.get("authors") or work.get("contributors", []), agents)}</p>',
+           f'<p class="venue">{_venue_line(p, venues, " ".join(links))}</p>']
+    if work.get("finding"):
+        out.append(f'<p class="finding">{escape(work["finding"])}</p>')
+    for m in ms[1:]:
+        arch = m.get("archives", [])
+        title = _link(arch[0]["url"], m.get("title", "")) if arch else escape(m.get("title", ""))
+        out.append(f'<p class="related">Related: {title}. {_venue_line(m, venues)}</p>')
+    return out
+
+
+def _title_html(m, work, fallback_code=False):
+    arch = m.get("archives", [])
+    url = arch[0]["url"] if arch else (_code_url(work) if fallback_code else "")
+    return _link(url, m.get("title", "")) if url else escape(m.get("title", ""))
+
+
+def render_selected(ontology):
+    agents, venues = _maps(ontology)
+    works = sorted((w for w in ontology.get("works", []) if isinstance(w.get("selected"), int)),
+                   key=lambda w: w["selected"])
     blocks = []
-    for work in works_sorted:
-        block = render_work(work, agents_map, venues_map)
-        if block:
-            blocks.append(block)
-
+    for w in works:
+        ms = _manifestations(w, venues)
+        if not ms:
+            continue
+        alt = escape(w.get("thumbnailAlt") or w.get("label", ""))
+        body = [f'<h3>{_title_html(ms[0], w, True)}</h3>'] + _detail(w, agents, venues, ms)
+        inner = "\n".join("    " + x for x in body)
+        blocks.append(f'<article class="paper">\n  <img src="{escape(w.get("thumbnail", ""))}" alt="{alt}" loading="lazy">\n'
+                      f'  <div>\n{inner}\n  </div>\n</article>')
     return "\n".join(blocks)
 
 
-def update_html(publications_html):
-    """Replace content between markers in index.html."""
+def render_others(ontology):
+    agents, venues = _maps(ontology)
+    by_year = {}
+    for w in ontology.get("works", []):
+        ms = _manifestations(w, venues)
+        if ms and not isinstance(w.get("selected"), int):
+            title = _title_html(ms[0], w)
+            if ms[0].get("originalTitle"):
+                title += f' <span lang="ko">{escape(ms[0]["originalTitle"])}</span>'
+            body = [f'<p class="title">{title}</p>'] + _detail(w, agents, venues, ms)
+            by_year.setdefault(ms[0].get("year", 0), []).append(
+                '<li class="entry">\n' + "\n".join("  " + x for x in body) + "\n</li>")
+    return "\n".join(f'<h3 class="year">{y}</h3>\n<ul class="entries">\n' + "\n".join(by_year[y]) + "\n</ul>"
+                      for y in sorted(by_year, reverse=True))
+
+
+def update_html(selected_html, others_html):
+    """Replace the text between both marker pairs; write nothing if any marker is missing."""
     content = HTML_FILE.read_text(encoding="utf-8")
-
-    start_idx = content.find(MARKER_START)
-    end_idx = content.find(MARKER_END)
-
-    if start_idx == -1 or end_idx == -1:
-        print(f"ERROR: Markers not found in {HTML_FILE}")
-        print(f"  Add '{MARKER_START}' and '{MARKER_END}' to index.html")
-        return False
-
-    new_content = (
-        content[: start_idx + len(MARKER_START)]
-        + "\n"
-        + publications_html
-        + "\n    "
-        + content[end_idx:]
-    )
-
-    HTML_FILE.write_text(new_content, encoding="utf-8")
+    for start, end, html in ((SELECTED_START, SELECTED_END, selected_html), (MARKER_START, MARKER_END, others_html)):
+        i, j = content.find(start), content.find(end)
+        if i == -1 or j == -1 or j < i:
+            print(f"ERROR: markers {start} / {end} not found in {HTML_FILE}")
+            return False
+        content = content[: i + len(start)] + "\n" + html + "\n    " + content[j:]
+    HTML_FILE.write_text(content, encoding="utf-8")
     return True
 
 
@@ -244,10 +151,10 @@ def main():
     print(f"  {len(works)} works, {total_manifestations} manifestations")
 
     print("Rendering HTML...")
-    html = render_all(ontology)
+    selected, others = render_selected(ontology), render_others(ontology)
 
     print("Updating index.html...")
-    if update_html(html):
+    if update_html(selected, others):
         print("Done!")
     else:
         print("Failed to update HTML.")

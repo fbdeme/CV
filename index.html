@@ -1,332 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mingyu Jeon</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mingyu Jeon</title>
+<meta name="description" content="Mingyu Jeon, AI Researcher. When does a model learn the mechanism behind its data, not just the answer?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&amp;family=Source+Serif+4:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<main>
 
-<table width="800" border="0" align="center" cellspacing="0" cellpadding="0">
-<tr>
-<td>
+<header class="top">
+  <div>
+    <h1>Mingyu Jeon</h1>
+    <p class="role">AI Researcher at INTERX<br>Part-time AI Researcher at SAPIENSQ</p>
+    <p class="links">
+      <a href="mailto:jkmcoma7@gmail.com">Email</a>
+      <a href="https://scholar.google.com/citations?user=yOBj1nEAAAAJ">Google Scholar</a>
+      <a href="https://github.com/fbdeme">GitHub</a>
+      <a href="https://www.linkedin.com/in/%EB%AF%BC%EA%B7%9C-%EC%A0%84-758497285">LinkedIn</a>
+      <a href="https://orcid.org/0009-0007-3360-8206">ORCID</a>
+    </p>
+  </div>
+  <img class="portrait" src="assets/img/prof_pic_new.png" width="124" height="140" alt="Mingyu Jeon">
+</header>
 
-    <!-- Bio -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20">
-    <tr>
-        <td width="65%" valign="middle">
-            <p class="name">Mingyu Jeon</p>
-            <p>
-                I am an AI Researcher at <strong>INTERX</strong>, and I also work part-time with <strong>SAPIENSQ</strong>.
-                I received my M.S. in Business IT from <strong>Kookmin University</strong>.
-            </p>
-            <p>
-                I study <strong>representation learning</strong>: when learned representations capture the real structure of the data,
-                and why different models converge to similar ones.
-                I test these questions on EEG and tabular foundation models, with controlled, multi-seed evaluation.
-            </p>
-            <p>
-                <a href="mailto:jkmcoma7@gmail.com">Email</a> &nbsp;/&nbsp;
-                <a href="https://scholar.google.com/citations?user=yOBj1nEAAAAJ">Google Scholar</a> &nbsp;/&nbsp;
-                <a href="https://orcid.org/0009-0007-3360-8206">ORCID</a> &nbsp;/&nbsp;
-                <a href="https://github.com/fbdeme">GitHub</a> &nbsp;/&nbsp;
-                <a href="https://www.linkedin.com/in/%EB%AF%BC%EA%B7%9C-%EC%A0%84-758497285">LinkedIn</a>
-            </p>
-        </td>
-        <td width="35%" valign="middle" align="center">
-            <a href="assets/img/prof_pic_new.png"><img src="assets/img/prof_pic_new.png" alt="Mingyu Jeon" class="profile-photo"></a>
-        </td>
-    </tr>
-    </table>
+<section class="research">
+  <p class="goal">My goal is to understand when a model learns the mechanism behind its data, not just the answer.</p>
+  <div class="row">
+    <div class="questions">
+      <h2 class="question">Learning in latent space</h2>
+      <p>If a model predicts representations instead of raw data, does it learn how the data were generated, or does it only reach the same answer faster?</p>
+      <h2 class="question">Shared representations</h2>
+      <p>Why do different models arrive at similar representations? Does that shared structure hold beyond the data they were trained on?</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 300 150" role="img" aria-label="Diagram: data on the left splits into two models, model A above and model B below, which both lead to the same answer on the right. A dashed blue line between the two models is labelled same?, asking whether they learned the same thing.">
+        <g fill="none" stroke="#566575" stroke-width="1.2">
+          <path d="M36 75 C 72 75, 72 29, 108 29"/>
+          <path d="M36 75 C 72 75, 72 121, 108 121"/>
+          <path d="M178 29 C 214 29, 214 75, 246 75"/>
+          <path d="M178 121 C 214 121, 214 75, 246 75"/>
+          <rect x="108" y="14" width="70" height="30" rx="3"/>
+          <rect x="108" y="106" width="70" height="30" rx="3"/>
+        </g>
+        <g fill="none" stroke="#155ea8" stroke-width="1.2" stroke-dasharray="3 3">
+          <path d="M143 49V63"/>
+          <path d="M143 89V101"/>
+        </g>
+        <g font-family="'Source Sans 3','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#2b3844" dominant-baseline="central">
+          <text x="2" y="75">data</text>
+          <text x="143" y="29" text-anchor="middle">model A</text>
+          <text x="143" y="121" text-anchor="middle">model B</text>
+          <text x="298" y="75" text-anchor="end">answer</text>
+        </g>
+        <text x="143" y="76" text-anchor="middle" dominant-baseline="central" font-family="'Source Serif 4',Georgia,serif" font-size="14" fill="#155ea8">same?</text>
+      </svg>
+      <figcaption>Two models agree on the answer. What would show that they learned the same thing?</figcaption>
+    </figure>
+  </div>
+  <p>I use EEG, tables and graphs because I can control the full experiment there, from data to evaluation.</p>
+</section>
 
-    <!-- News -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20">
-    <tr>
-        <td>
-            <h2>News</h2>
-            <ul>
-                <li><strong>2026.12</strong> &mdash; <em>Grand Prize</em> at <a href="https://simulacrabench.org/">SimulacraBench</a>, a NeurIPS 2026 competition</li>
-                <li><strong>2026.12</strong> &mdash; Two papers at <strong>NeurIPS 2026</strong> Workshops (FMTS, SocialAgent)</li>
-                <li><strong>2026.07</strong> &mdash; Paper at <strong>ICML 2026</strong> Workshop (AIWILD)</li>
-                <li><strong>2026.05</strong> &mdash; Joined <strong>INTERX</strong></li>
-                <li><strong>2026.01</strong> &mdash; Paper accepted at <strong>ICASSP 2026</strong></li>
-                <li><strong>2025.12</strong> &mdash; <em>Travel Award</em> at NeurIPS 2025 Workshop</li>
-                <li><strong>2025.10</strong> &mdash; Two <em>Oral</em> presentations at CIKM 2025 Workshops</li>
-                <li><strong>2024.10</strong> &mdash; Paper presented at NeurIPS 2024 Workshop</li>
-            </ul>
-        </td>
-    </tr>
-    </table>
+<section>
+  <h2>Selected work</h2>
+  <!-- SELECTED:START -->
+<article class="paper">
+  <img src="assets/img/papers/jepa-pfn.png" alt="Accuracy along fine-tuning on TabArena classification: the JEPA model starts ahead of the data-space model and the two converge" loading="lazy">
+  <div>
+    <h3><a href="https://arxiv.org/abs/2609.25541">A JEPA Recipe for Tabular Foundation Models</a></h3>
+    <p class="authors"><strong>Mingyu Jeon</strong>, Suwan Cho, Jae Young Suh</p>
+    <p class="venue"><em>arXiv preprint</em>, 2026. Under review. <a href="https://arxiv.org/abs/2609.25541">[arXiv]</a> <a href="https://github.com/fbdeme/jepa-pfn">[code]</a></p>
+    <p class="finding">Pretraining a tabular model to predict representations gives it a better start: early in fine-tuning it leads on every seed and benchmark group. After convergence the gap shrinks to about the spread across seeds.</p>
+  </div>
+</article>
+<article class="paper">
+  <img src="assets/img/papers/eeg-fm-audit.png" alt="Test AUROC by probed layer: the randomly initialised encoder stays above the pretrained one" loading="lazy">
+  <div>
+    <h3><a href="https://github.com/fbdeme/eeg-fm-controlled-audit">Are EEG Foundation Models Worth It? A Controlled, Multi-Seed Audit</a></h3>
+    <p class="authors"><strong>Mingyu Jeon</strong>, Suwan Cho, Jae Young Suh</p>
+    <p class="venue"><em>NeurIPS Workshop on Foundation Models for Temporal Systems</em>, 2026. <a href="https://github.com/fbdeme/eeg-fm-controlled-audit">[code]</a></p>
+    <p class="finding">With matched controls, much of the reported gain disappears. A simple band-power baseline beats every frozen model on emotion and motor imagery, and only 5 of 30 fine-tuning comparisons show a clear gain from pretraining.</p>
+  </div>
+</article>
+<article class="paper">
+  <img src="assets/img/papers/simulacrabench.svg" alt="Schematic of a survey table with hidden answers to predict" loading="lazy">
+  <div>
+    <h3><a href="https://openreview.net/forum?id=dsVMLYzr7b">SimulacraBench Technical Report: Survey-Pretrained Tabular Foundation Models, Adapted and Validated in the Evaluation Container</a></h3>
+    <p class="authors">Jae Young Suh, <strong>Mingyu Jeon</strong>, Seong-Hoon Kim, Kyoungsun Park</p>
+    <p class="venue"><em>SimulacraBench, NeurIPS Competition</em>, 2026. Grand Prize, oral and poster. <a href="https://openreview.net/forum?id=dsVMLYzr7b">[abstract]</a></p>
+    <p class="finding">We pretrained tabular foundation models further on public surveys and fine-tuned them on each questionnaire. They ranked first at predicting held-out answers in unreleased UNHCR, UNICEF and World Bank surveys.</p>
+  </div>
+</article>
+<article class="paper">
+  <img src="assets/img/papers/fomc-audit.png" alt="Vote tallies across 18 simulated draws of one meeting; the real vote, 9 to 3, came up in 3 of them" loading="lazy">
+  <div>
+    <h3><a href="https://openreview.net/forum?id=0jMSMrMBO0">Auditing Process-Level Validity in LLM-Based Social Simulation: A Case Study of the FOMC</a></h3>
+    <p class="authors">Jae Young Suh, <strong>Mingyu Jeon</strong>, Seong-Hoon Kim, Kyoungsun Park</p>
+    <p class="venue"><em>NeurIPS Workshop SocialAgent</em>, 2026. <a href="https://openreview.net/forum?id=0jMSMrMBO0">[paper]</a></p>
+    <p class="finding">A simulated committee can reach the real decision and still get individual votes wrong. Agreement at one level is weak evidence about the other levels.</p>
+  </div>
+</article>
+    <!-- SELECTED:END -->
+</section>
 
-    <!-- Awards -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20">
-    <tr>
-        <td>
-            <h2>Awards</h2>
-            <ul>
-                <li><strong>Grand Prize</strong>, <a href="https://simulacrabench.org/">SimulacraBench</a>, NeurIPS 2026 Competition (2026.12)<br>
-                    <span class="desc">Team of four: Jaeyoung Suh, Mingyu Jeon, Seong-Hoon Kim, Kyoungsun Park. Ranked first on the mean skill over unreleased UNHCR, UNICEF and World Bank survey data, with tabular foundation models further pre-trained on public surveys.
-                    Oral and poster. [<a href="https://openreview.net/forum?id=dsVMLYzr7b">report</a>]</span></li>
-                <li><strong>Travel Award</strong>, NeurIPS 2025 Workshop on Foundation Models for the Brain and Body (2025.12)</li>
-            </ul>
-        </td>
-    </tr>
-    </table>
-
-    <!-- Publications -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20">
-    <tr>
-        <td>
-            <h2>Publications</h2>
-            <p class="small">Full list on <a href="https://scholar.google.com/citations?user=yOBj1nEAAAAJ">Google Scholar</a>.</p>
-        </td>
-    </tr>
-    </table>
-
-    <!-- PUBLICATIONS:START -->
-    <!-- Work: EEG Foundation Model Audit -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20" class="paper-group">
-    <tr>
-        <td width="25%" valign="middle" class="paper-img-cell">
-            <img src="assets/img/papers/eeg-fm-audit.png" alt="EEG Foundation Model Audit" width="160" height="120" class="paper-thumb">
-        </td>
-        <td width="75%" valign="top">
-            <span class="paper-title">Are EEG Foundation Models Worth It? A Controlled, Multi-Seed Audit</span>
-            <br>
-            <strong>Mingyu Jeon</strong>, Suwan Cho, Jaeyoung Suh
-            <br>
-            <em>NeurIPS WS FMTS</em>, 2026
-            <span class="badge">NeurIPS</span>
-            [<a href="https://github.com/fbdeme/eeg-fm-controlled-audit">code</a>]
-        </td>
-    </tr>
-    </table>
-
-    <!-- Work: JEPA for Tabular Foundation Models -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20" class="paper-group">
-    <tr>
-        <td width="25%" valign="middle" class="paper-img-cell">
-            <img src="assets/img/papers/jepa-pfn.png" alt="JEPA for Tabular Foundation Models" width="160" height="120" class="paper-thumb">
-        </td>
-        <td width="75%" valign="top">
-            <span class="paper-title">A JEPA Recipe for Tabular Foundation Models</span>
-            <br>
-            <strong>Mingyu Jeon</strong>, Suwan Cho, Jaeyoung Suh
-            <br>
-            <em><a href="https://arxiv.org">arXiv</a></em>, 2026
-            <span class="badge">Under review</span>
-            [<a href="https://arxiv.org/abs/2609.25541">arxiv</a> / <a href="https://github.com/fbdeme/jepa-pfn">code</a>]
-        </td>
-    </tr>
-    </table>
-
-    <!-- Work: LLM-Guided Planning over Documents -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20" class="paper-group">
-    <tr>
-        <td width="25%" valign="middle" class="paper-img-cell">
-            <img src="assets/img/papers/nuclear-planning.png" alt="LLM-Guided Planning over Documents" width="160" height="120" class="paper-thumb">
-        </td>
-        <td width="75%" valign="top">
-            <span class="paper-title">LLM-Guided Planning for Multi-hop Reasoning over Multimodal Nuclear Regulatory Documents</span>
-            <br>
-            <strong>Mingyu Jeon</strong>, Bokyeong Kim, Suwan Cho, Jaeyoung Suh, Yonggyun Yu
-            <br>
-            <em>ICML WS AIWILD</em>, 2026
-            <span class="badge">ICML</span>
-            <span class="badge">Co-first author</span>
-            [<a href="https://arxiv.org/abs/2606.29399">arxiv</a> / <a href="https://openreview.net/forum?id=TH5RyVy3dP">paper</a>]
-        </td>
-    </tr>
-    </table>
-
-    <!-- Work: Auditing LLM Social Simulation -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20" class="paper-group">
-    <tr>
-        <td width="25%" valign="middle" class="paper-img-cell">
-            <img src="assets/img/papers/fomc-audit.png" alt="Auditing LLM Social Simulation" width="160" height="120" class="paper-thumb">
-        </td>
-        <td width="75%" valign="top">
-            <span class="paper-title">Auditing Process-Level Validity in LLM-Based Social Simulation: A Case Study of the FOMC</span>
-            <br>
-            Jaeyoung Suh, <strong>Mingyu Jeon</strong>, Seong-Hoon Kim, Kyoungsun Park
-            <br>
-            <em>NeurIPS WS SocialAgent</em>, 2026
-            <span class="badge">NeurIPS</span>
-            [<a href="https://openreview.net/forum?id=0jMSMrMBO0">paper</a>]
-        </td>
-    </tr>
-    </table>
-
-    <!-- Work: EEG-to-Text Research -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20" class="paper-group">
-    <tr>
-        <td width="25%" valign="middle" class="paper-img-cell">
-            <img src="assets/img/papers/delta.png" alt="EEG-to-Text Research" width="160" height="120" class="paper-thumb">
-        </td>
-        <td width="75%" valign="top">
-            <span class="paper-title">EEG-to-Text as Restoration: A Discrete Diffusion Framework for Robust BCI</span>
-            <br>
-            <strong>Mingyu Jeon</strong>, Hyobin Kim
-            <br>
-            <em><a href="https://2026.ieeeicassp.org/">ICASSP 2026</a></em>, 2026
-            <span class="badge">ICASSP</span>
-            [<a href="https://github.com/fbdeme/DELTA-Language-Diffusion-based-EEG-to-Text-Architecture">code</a>]
-            <p class="related-paper">
-                <span class="related-arrow">&rarr;</span>
-                DELTA: Language Diffusion-based EEG-to-Text Architecture
-                <br>
-                <strong>Mingyu Jeon</strong>, Hyobin Kim
-                &mdash; <em><a href="https://brainbodyfm-workshop.github.io/">NeurIPS WS BrainBodyFM</a></em>, 2025
-                <span class="badge">NeurIPS</span>
-            <span class="badge award">Travel Award</span>
-                [<a href="https://arxiv.org/abs/2511.21746">arxiv</a> / <a href="https://openreview.net/forum?id=Hw3wWRyLs4">paper</a>]
-            </p>
-        </td>
-    </tr>
-    </table>
-
-    <!-- Work: LLM Negotiation Behavior -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20" class="paper-group">
-    <tr>
-        <td width="25%" valign="middle" class="paper-img-cell">
-            <img src="assets/img/papers/negotiation.jpg" alt="LLM Negotiation Behavior" width="160" height="120" class="paper-thumb">
-        </td>
-        <td width="75%" valign="top">
-            <span class="paper-title">Mimicking Human Emotions: Persona-Driven Behavior of LLMs in the Buy-and-Sell Negotiation Game</span>
-            <br>
-            <strong>Mingyu Jeon</strong>, Jaeyoung Suh
-            <br>
-            <em><a href="https://language-gamification.github.io/">NeurIPS WS LanGame</a></em>, 2024
-            <span class="badge">NeurIPS</span>
-            [<a href="https://openreview.net/forum?id=j7RkeNqSDo">paper</a> / <a href="https://github.com/fbdeme/Mimicking-Human-Emotions-Persona-Driven-Behavior-of-LLMs-in-the-Buy-and-Sell-Negotiation-Game">code</a>]
-            <p class="related-paper">
-                <span class="related-arrow">&rarr;</span>
-                How Far Can LLMs Emulate Human Behavior?: A Strategic Analysis via the Buy-and-Sell Negotiation Game
-                <br>
-                <strong>Mingyu Jeon</strong>, Jaeyoung Suh, Suwan Cho, Dohyeon Kim
-                &mdash; <em><a href="https://arxiv.org">arXiv</a></em>, 2025
-                
-                [<a href="https://arxiv.org/abs/2511.17990">arxiv</a>]
-            </p>
-        </td>
-    </tr>
-    </table>
-
-    <!-- Work: Knowledge Graph Question Answering -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20" class="paper-group">
-    <tr>
-        <td width="25%" valign="middle" class="paper-img-cell">
-            <img src="assets/img/papers/ppoga.png" alt="Knowledge Graph Question Answering" width="160" height="120" class="paper-thumb">
-        </td>
-        <td width="75%" valign="top">
-            <span class="paper-title">PPoGA: Predictive Plan-on-Graph with Action for Knowledge Graph Question Answering</span>
-            <br>
-            <strong>Mingyu Jeon</strong>, Suwan Cho, Jaeyoung Suh
-            <br>
-            <em><a href="https://openreview.net/group?id=ACM.org/CIKM/2025/Workshop/GMLLM">CIKM WS GMLLM</a></em>, 2025
-            <span class="badge">CIKM</span>
-            <span class="badge oral">Oral</span>
-            [<a href="https://arxiv.org/abs/2602.00007">arxiv</a>]
-        </td>
-    </tr>
-    </table>
-
-    <!-- Work: Schema Matching on Graph -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20" class="paper-group">
-    <tr>
-        <td width="25%" valign="middle" class="paper-img-cell">
-            <img src="assets/img/papers/smog.png" alt="Schema Matching on Graph" width="160" height="120" class="paper-thumb">
-        </td>
-        <td width="75%" valign="top">
-            <span class="paper-title">Schema Matching on Graph: Iterative Graph Exploration for Efficient and Explainable Data Integration</span>
-            <br>
-            <strong>Mingyu Jeon</strong>, Jaeyoung Suh, Suwan Cho
-            <br>
-            <em><a href="https://arxiv.org">arXiv</a></em>, 2025
-            
-            [<a href="https://arxiv.org/abs/2511.20285">arxiv</a>]
-        </td>
-    </tr>
-    </table>
-
-    <!-- Work: Emotion-Aware Conversational Agents -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20" class="paper-group">
-    <tr>
-        <td width="25%" valign="middle" class="paper-img-cell">
-            <img src="assets/img/papers/emotion-agent.png" alt="Emotion-Aware Conversational Agents" width="160" height="120" class="paper-thumb">
-        </td>
-        <td width="75%" valign="top">
-            <span class="paper-title">A Modular Prototype of Emotion-Aware Proactive Conversational Agents</span>
-            <br>
-            Jaeyoung Suh, <strong>Mingyu Jeon</strong>
-            <br>
-            <em><a href="https://proactllm.github.io/">CIKM WS ProActLLM</a></em>, 2025
-            <span class="badge">CIKM</span>
-            <span class="badge oral">Oral</span>
-            [<a href="https://engrxiv.org/preprint/view/5993">paper</a>]
-        </td>
-    </tr>
-    </table>
-
-    <!-- Work: Semantic Pre-training for Text Summarization -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20" class="paper-group">
-    <tr>
-        <td width="25%" valign="middle" class="paper-img-cell">
-            <img src="assets/img/papers/summarization.png" alt="Semantic Pre-training for Text Summarization" width="160" height="120" class="paper-thumb">
-        </td>
-        <td width="75%" valign="top">
-            <span class="paper-title">텍스트 요약 품질 향상을 위한 의미적 사전학습 방법론</span>
-            <br>
-            <strong>Mingyu Jeon</strong>, Namgyu Kim
-            <br>
-            <em>스마트미디어저널</em>, 2023
-            <span class="badge">Domestic</span>
-            [<a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002972222">paper</a> / <a href="https://doi.org/10.30693/SMJ.2023.12.5.17">doi</a>]
-        </td>
-    </tr>
-    </table>
-
+<section>
+  <h2>Other publications</h2>
+  <!-- PUBLICATIONS:START -->
+<h3 class="year">2026</h3>
+<ul class="entries">
+<li class="entry">
+  <p class="title"><a href="https://arxiv.org/abs/2606.29399">LLM-Guided Planning for Multi-hop Reasoning over Multimodal Nuclear Regulatory Documents</a></p>
+  <p class="authors"><strong>Mingyu Jeon</strong>, Bokyeong Kim, Suwan Cho, Jae Young Suh, Yonggyun Yu</p>
+  <p class="venue"><em>ICML Workshop on Agents in the Wild</em>, 2026. Equal contribution with Bokyeong Kim. <a href="https://arxiv.org/abs/2606.29399">[arXiv]</a> <a href="https://openreview.net/forum?id=TH5RyVy3dP">[paper]</a></p>
+  <p class="finding">Choosing the next passage from the evidence so far is what matters: 81.5% accuracy against 43.5% on the same document tree without it.</p>
+</li>
+<li class="entry">
+  <p class="title">EEG-to-Text as Restoration: A Discrete Diffusion Framework for Robust BCI</p>
+  <p class="authors"><strong>Mingyu Jeon</strong>, Hyobin Kim</p>
+  <p class="venue"><em>IEEE ICASSP</em>, 2026. <a href="https://github.com/fbdeme/DELTA-Language-Diffusion-based-EEG-to-Text-Architecture">[code]</a></p>
+  <p class="related">Related: <a href="https://arxiv.org/abs/2511.21746">DELTA: Language Diffusion-based EEG-to-Text Architecture</a>. <em>NeurIPS Workshop on Foundation Models for the Brain and Body</em>, 2025. Travel Award.</p>
+</li>
+</ul>
+<h3 class="year">2025</h3>
+<ul class="entries">
+<li class="entry">
+  <p class="title"><a href="https://arxiv.org/abs/2511.17990">How Far Can LLMs Emulate Human Behavior?: A Strategic Analysis via the Buy-and-Sell Negotiation Game</a></p>
+  <p class="authors"><strong>Mingyu Jeon</strong>, Jae Young Suh, Suwan Cho, Dohyeon Kim</p>
+  <p class="venue"><em>arXiv preprint</em>, 2025. <a href="https://arxiv.org/abs/2511.17990">[arXiv]</a></p>
+  <p class="finding">Models with higher benchmark scores negotiate better overall, but some weaken when emotion or social context matters.</p>
+</li>
+<li class="entry">
+  <p class="title"><a href="https://arxiv.org/abs/2602.00007">PPoGA: Predictive Plan-on-Graph with Action for Knowledge Graph Question Answering</a></p>
+  <p class="authors"><strong>Mingyu Jeon</strong>, Suwan Cho, Jae Young Suh</p>
+  <p class="venue"><em>CIKM Workshop on Frontiers in Graph Machine Learning</em>, 2025. Oral. <a href="https://arxiv.org/abs/2602.00007">[arXiv]</a></p>
+  <p class="finding">Letting an agent discard its whole plan, and not only repair a step, improves multi-hop question answering on three benchmarks.</p>
+</li>
+<li class="entry">
+  <p class="title"><a href="https://arxiv.org/abs/2511.20285">Schema Matching on Graph: Iterative Graph Exploration for Efficient and Explainable Data Integration</a></p>
+  <p class="authors"><strong>Mingyu Jeon</strong>, Jae Young Suh, Suwan Cho</p>
+  <p class="venue"><em>arXiv preprint</em>, 2025. <a href="https://arxiv.org/abs/2511.20285">[arXiv]</a></p>
+  <p class="finding">Simple one-hop graph queries match leading baselines on medical schemas, use less storage, and leave a path a person can check.</p>
+</li>
+<li class="entry">
+  <p class="title"><a href="https://engrxiv.org/preprint/view/5993">A Modular Prototype of Emotion-Aware Proactive Conversational Agents</a></p>
+  <p class="authors">Jae Young Suh, <strong>Mingyu Jeon</strong></p>
+  <p class="venue"><em>CIKM Workshop on Proactive Conversational Information Seeking</em>, 2025. Oral. <a href="https://engrxiv.org/preprint/view/5993">[paper]</a></p>
+</li>
+</ul>
+<h3 class="year">2024</h3>
+<ul class="entries">
+<li class="entry">
+  <p class="title"><a href="https://openreview.net/forum?id=j7RkeNqSDo">Mimicking Human Emotions: Persona-Driven Behavior of LLMs in the Buy-and-Sell Negotiation Game</a></p>
+  <p class="authors"><strong>Mingyu Jeon</strong>, Jae Young Suh</p>
+  <p class="venue"><em>NeurIPS Workshop on Language Gamification</em>, 2024. <a href="https://openreview.net/forum?id=j7RkeNqSDo">[paper]</a> <a href="https://github.com/fbdeme/Mimicking-Human-Emotions-Persona-Driven-Behavior-of-LLMs-in-the-Buy-and-Sell-Negotiation-Game">[code]</a></p>
+</li>
+</ul>
+<h3 class="year">2023</h3>
+<ul class="entries">
+<li class="entry">
+  <p class="title"><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002972222">Semantic Pre-training Methodology for Improving Text Summarization Quality</a> <span lang="ko">텍스트 요약 품질 향상을 위한 의미적 사전학습 방법론</span></p>
+  <p class="authors"><strong>Mingyu Jeon</strong>, Namgyu Kim</p>
+  <p class="venue"><em>Smart Media Journal (Korean)</em>, 2023. <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002972222">[paper]</a> <a href="https://doi.org/10.30693/SMJ.2023.12.5.17">[DOI]</a></p>
+</li>
+</ul>
     <!-- PUBLICATIONS:END -->
+</section>
 
-    <!-- Experience & Education -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20">
-    <tr>
-        <td>
-            <h2>Experience</h2>
-            <ul>
-                <li><strong>AI Researcher</strong>, INTERX, GenAI Team (2026.05 &ndash; Present)<br>
-                    <span class="desc">Ontology and knowledge-graph tools, and LLM serving.</span></li>
-                <li><strong>AI Researcher (part-time)</strong>, SAPIENSQ (2026.08 &ndash; Present)<br>
-                    <span class="desc">LLM-based simulation of decision-making, and tabular foundation models for survey prediction.</span></li>
-                <li><strong>AI Research Engineer</strong>, AIO2O Inc. (2024.07 &ndash; 2026.05)<br>
-                    <span class="desc">Negotiation Strategy Engine for B2B commerce (KT Commerce). Automated marketing content generation (DB Insurance).</span></li>
-            </ul>
+<section>
+  <h2>Awards</h2>
+  <dl>
+    <dt>2026</dt>
+    <dd><strong>Grand Prize</strong>, <a href="https://simulacrabench.org/">SimulacraBench</a>, NeurIPS 2026 Competition. Team of four.</dd>
+    <dt>2025</dt>
+    <dd><strong>Travel Award</strong>, NeurIPS Workshop on Foundation Models for the Brain and Body</dd>
+  </dl>
+</section>
 
-            <h2>Education</h2>
-            <ul>
-                <li><strong>M.S. in Business IT</strong>, Kookmin University (2022.03 &ndash; 2024.02) &mdash; GPA 4.11/4.5</li>
-                <li><strong>B.S. in Computer Engineering</strong>, Academic Credit Bank System (2020.03 &ndash; 2022.02) &mdash; GPA 4.2/4.5</li>
-            </ul>
-        </td>
-    </tr>
-    </table>
+<section>
+  <h2>Experience and education</h2>
+  <dl>
+    <dt>2026.05 to now</dt>
+    <dd><strong>INTERX</strong>, AI Researcher, GenAI Team</dd>
+    <dt>2026.08 to now</dt>
+    <dd><strong>SAPIENSQ</strong>, AI Researcher (part-time)</dd>
+    <dt>2024.07 to 2026.05</dt>
+    <dd><strong>AIO2O</strong>, AI Research Engineer</dd>
+    <dt>2022.03 to 2024.02</dt>
+    <dd><strong>Kookmin University</strong>, M.S. in Business IT</dd>
+    <dt>2020.03 to 2022.02</dt>
+    <dd><strong>Academic Credit Bank System</strong>, B.S. in Computer Engineering</dd>
+  </dl>
+</section>
 
-    <!-- Footer -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="20">
-    <tr>
-        <td>
-            <p class="footer">
-                Design inspired by <a href="https://jonbarron.info/">Jon Barron</a>.
-                Last updated December 2026.
-            </p>
-        </td>
-    </tr>
-    </table>
+<footer>Last updated December 2026</footer>
 
-</td>
-</tr>
-</table>
-
+</main>
 </body>
 </html>

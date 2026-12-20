@@ -93,7 +93,7 @@
     {
       "@id": "agent:jaeyoung-suh",
       "@type": "Agent",
-      "name": "Jaeyoung Suh"
+      "name": "Jae Young Suh"
     },
     {
       "@id": "agent:suwan-cho",
@@ -139,7 +139,8 @@
       "fullName": "IEEE International Conference on Acoustics, Speech, and Signal Processing",
       "url": "https://2026.ieeeicassp.org/",
       "year": 2026,
-      "tier": "conference"
+      "tier": "conference",
+      "displayName": "IEEE ICASSP"
     },
     {
       "@id": "venue:neurips-ws-brainbodyfm-2025",
@@ -149,7 +150,8 @@
       "url": "https://brainbodyfm-workshop.github.io/",
       "year": 2025,
       "tier": "workshop",
-      "partOf": "venue:neurips-2025"
+      "partOf": "venue:neurips-2025",
+      "displayName": "NeurIPS Workshop on Foundation Models for the Brain and Body"
     },
     {
       "@id": "venue:neurips-2025",
@@ -167,7 +169,8 @@
       "url": "https://language-gamification.github.io/",
       "year": 2024,
       "tier": "workshop",
-      "partOf": "venue:neurips-2024"
+      "partOf": "venue:neurips-2024",
+      "displayName": "NeurIPS Workshop on Language Gamification"
     },
     {
       "@id": "venue:neurips-2024",
@@ -185,7 +188,8 @@
       "url": "https://openreview.net/group?id=ACM.org/CIKM/2025/Workshop/GMLLM",
       "year": 2025,
       "tier": "workshop",
-      "partOf": "venue:cikm-2025"
+      "partOf": "venue:cikm-2025",
+      "displayName": "CIKM Workshop on Frontiers in Graph Machine Learning"
     },
     {
       "@id": "venue:cikm-ws-proactllm-2025",
@@ -195,7 +199,8 @@
       "url": "https://proactllm.github.io/",
       "year": 2025,
       "tier": "workshop",
-      "partOf": "venue:cikm-2025"
+      "partOf": "venue:cikm-2025",
+      "displayName": "CIKM Workshop on Proactive Conversational Information Seeking"
     },
     {
       "@id": "venue:cikm-2025",
@@ -210,7 +215,8 @@
       "@type": "Venue",
       "name": "arXiv",
       "url": "https://arxiv.org",
-      "tier": "preprint"
+      "tier": "preprint",
+      "displayName": "arXiv preprint"
     },
     {
       "@id": "venue:smart-media-journal",
@@ -218,7 +224,8 @@
       "name": "스마트미디어저널",
       "fullName": "Smart Media Journal",
       "year": 2023,
-      "tier": "journal-domestic"
+      "tier": "journal-domestic",
+      "displayName": "Smart Media Journal (Korean)"
     },
     {
       "@id": "venue:neurips-ws-fmts-2026",
@@ -226,7 +233,8 @@
       "name": "NeurIPS WS FMTS",
       "fullName": "NeurIPS Workshop on Foundation Models for Temporal Systems: From Forecasting to World Modeling",
       "year": 2026,
-      "tier": "workshop"
+      "tier": "workshop",
+      "displayName": "NeurIPS Workshop on Foundation Models for Temporal Systems"
     },
     {
       "@id": "venue:neurips-ws-socialagent-2026",
@@ -234,7 +242,8 @@
       "name": "NeurIPS WS SocialAgent",
       "fullName": "SocialAgent Workshop at NeurIPS 2026",
       "year": 2026,
-      "tier": "workshop"
+      "tier": "workshop",
+      "displayName": "NeurIPS Workshop SocialAgent"
     },
     {
       "@id": "venue:icml-ws-aiwild-2026",
@@ -242,10 +251,59 @@
       "name": "ICML WS AIWILD",
       "fullName": "Second Workshop on Agents in the Wild: Safety, Security, and Beyond at ICML 2026",
       "year": 2026,
-      "tier": "workshop"
+      "tier": "workshop",
+      "displayName": "ICML Workshop on Agents in the Wild"
+    },
+    {
+      "@id": "venue:neurips-simulacrabench-2026",
+      "@type": "Venue",
+      "name": "SimulacraBench",
+      "fullName": "SimulacraBench, NeurIPS Competition",
+      "url": "https://simulacrabench.org/",
+      "year": 2026,
+      "tier": "workshop",
+      "displayName": "SimulacraBench, NeurIPS Competition"
     }
   ],
   "works": [
+    {
+      "@id": "work:simulacrabench",
+      "@type": "Work",
+      "label": "SimulacraBench Technical Report",
+      "topics": [
+        "topic:representation-learning"
+      ],
+      "contributors": [
+        "agent:jaeyoung-suh",
+        "agent:mingyu-jeon",
+        "agent:seong-hoon-kim",
+        "agent:kyoungsun-park"
+      ],
+      "thumbnail": "assets/img/papers/simulacrabench.svg",
+      "thumbnailAlt": "Schematic of a survey table with hidden answers to predict",
+      "manifestations": [
+        {
+          "@id": "paper:simulacrabench2026-report",
+          "@type": "Manifestation",
+          "title": "SimulacraBench Technical Report: Survey-Pretrained Tabular Foundation Models, Adapted and Validated in the Evaluation Container",
+          "presentedAt": "venue:neurips-simulacrabench-2026",
+          "year": 2026,
+          "badges": [
+            "NeurIPS"
+          ],
+          "note": "Grand Prize, oral and poster",
+          "archives": [
+            {
+              "type": "abstract",
+              "id": "dsVMLYzr7b",
+              "url": "https://openreview.net/forum?id=dsVMLYzr7b"
+            }
+          ]
+        }
+      ],
+      "selected": 3,
+      "finding": "We pretrained tabular foundation models further on public surveys and fine-tuned them on each questionnaire. They ranked first at predicting held-out answers in unreleased UNHCR, UNICEF and World Bank surveys."
+    },
     {
       "@id": "work:eeg-fm-audit",
       "@type": "Work",
@@ -276,7 +334,10 @@
           ],
           "archives": []
         }
-      ]
+      ],
+      "selected": 2,
+      "finding": "With matched controls, much of the reported gain disappears. A simple band-power baseline beats every frozen model on emotion and motor imagery, and only 5 of 30 fine-tuning comparisons show a clear gain from pretraining.",
+      "thumbnailAlt": "Test AUROC by probed layer: the randomly initialised encoder stays above the pretrained one"
     },
     {
       "@id": "work:jepa-pfn",
@@ -312,9 +373,13 @@
               "id": "2609.25541",
               "url": "https://arxiv.org/abs/2609.25541"
             }
-          ]
+          ],
+          "note": "Under review"
         }
-      ]
+      ],
+      "selected": 1,
+      "finding": "Pretraining a tabular model to predict representations gives it a better start: early in fine-tuning it leads on every seed and benchmark group. After convergence the gap shrinks to about the spread across seeds.",
+      "thumbnailAlt": "Accuracy along fine-tuning on TabArena classification: the JEPA model starts ahead of the data-space model and the two converge"
     },
     {
       "@id": "work:nuclear-planning",
@@ -353,9 +418,11 @@
               "id": "TH5RyVy3dP",
               "url": "https://openreview.net/forum?id=TH5RyVy3dP"
             }
-          ]
+          ],
+          "note": "Equal contribution with Bokyeong Kim"
         }
-      ]
+      ],
+      "finding": "Choosing the next passage from the evidence so far is what matters: 81.5% accuracy against 43.5% on the same document tree without it."
     },
     {
       "@id": "work:fomc-audit",
@@ -389,7 +456,10 @@
             }
           ]
         }
-      ]
+      ],
+      "selected": 4,
+      "finding": "A simulated committee can reach the real decision and still get individual votes wrong. Agreement at one level is weak evidence about the other levels.",
+      "thumbnailAlt": "Vote tallies across 18 simulated draws of one meeting; the real vote, 9 to 3, came up in 3 of them"
     },
     {
       "@id": "work:eeg-to-text",
@@ -441,7 +511,8 @@
               "id": "Hw3wWRyLs4",
               "url": "https://openreview.net/forum?id=Hw3wWRyLs4"
             }
-          ]
+          ],
+          "note": "Travel Award"
         }
       ]
     },
@@ -457,6 +528,43 @@
         "agent:jaeyoung-suh",
         "agent:suwan-cho",
         "agent:dohyeon-kim"
+      ],
+      "thumbnail": "assets/img/papers/negotiation.jpg",
+      "manifestations": [
+        {
+          "@id": "paper:arxiv2025-negotiation",
+          "@type": "Manifestation",
+          "title": "How Far Can LLMs Emulate Human Behavior?: A Strategic Analysis via the Buy-and-Sell Negotiation Game",
+          "authors": [
+            "agent:mingyu-jeon",
+            "agent:jaeyoung-suh",
+            "agent:suwan-cho",
+            "agent:dohyeon-kim"
+          ],
+          "presentedAt": "venue:arxiv",
+          "year": 2025,
+          "badges": [],
+          "archives": [
+            {
+              "type": "arxiv",
+              "id": "2511.17990",
+              "url": "https://arxiv.org/abs/2511.17990"
+            }
+          ]
+        }
+      ],
+      "finding": "Models with higher benchmark scores negotiate better overall, but some weaken when emotion or social context matters."
+    },
+    {
+      "@id": "work:llm-negotiation-2024",
+      "@type": "Work",
+      "label": "LLM Negotiation, first study",
+      "topics": [
+        "topic:llm-negotiation"
+      ],
+      "contributors": [
+        "agent:mingyu-jeon",
+        "agent:jaeyoung-suh"
       ],
       "thumbnail": "assets/img/papers/negotiation.jpg",
       "code": {
@@ -483,27 +591,6 @@
               "type": "openreview",
               "id": "j7RkeNqSDo",
               "url": "https://openreview.net/forum?id=j7RkeNqSDo"
-            }
-          ]
-        },
-        {
-          "@id": "paper:arxiv2025-negotiation",
-          "@type": "Manifestation",
-          "title": "How Far Can LLMs Emulate Human Behavior?: A Strategic Analysis via the Buy-and-Sell Negotiation Game",
-          "authors": [
-            "agent:mingyu-jeon",
-            "agent:jaeyoung-suh",
-            "agent:suwan-cho",
-            "agent:dohyeon-kim"
-          ],
-          "presentedAt": "venue:arxiv",
-          "year": 2025,
-          "badges": [],
-          "archives": [
-            {
-              "type": "arxiv",
-              "id": "2511.17990",
-              "url": "https://arxiv.org/abs/2511.17990"
             }
           ]
         }
@@ -539,9 +626,11 @@
               "id": "2602.00007",
               "url": "https://arxiv.org/abs/2602.00007"
             }
-          ]
+          ],
+          "note": "Oral"
         }
-      ]
+      ],
+      "finding": "Letting an agent discard its whole plan, and not only repair a step, improves multi-hop question answering on three benchmarks."
     },
     {
       "@id": "work:schema-matching",
@@ -572,7 +661,8 @@
             }
           ]
         }
-      ]
+      ],
+      "finding": "Simple one-hop graph queries match leading baselines on medical schemas, use less storage, and leave a path a person can check."
     },
     {
       "@id": "work:emotion-agent",
@@ -603,7 +693,8 @@
               "id": "5993",
               "url": "https://engrxiv.org/preprint/view/5993"
             }
-          ]
+          ],
+          "note": "Oral"
         }
       ]
     },
@@ -623,7 +714,7 @@
         {
           "@id": "paper:smartmedia2023",
           "@type": "Manifestation",
-          "title": "텍스트 요약 품질 향상을 위한 의미적 사전학습 방법론",
+          "title": "Semantic Pre-training Methodology for Improving Text Summarization Quality",
           "presentedAt": "venue:smart-media-journal",
           "year": 2023,
           "badges": [
@@ -640,7 +731,8 @@
               "id": "10.30693/SMJ.2023.12.5.17",
               "url": "https://doi.org/10.30693/SMJ.2023.12.5.17"
             }
-          ]
+          ],
+          "originalTitle": "텍스트 요약 품질 향상을 위한 의미적 사전학습 방법론"
         }
       ]
     }
