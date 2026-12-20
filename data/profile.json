@@ -3,10 +3,10 @@
   "name_ko": "전민규",
   "role": "AI Researcher",
   "affiliation": "INTERX",
-  "affiliation_secondary": "SAPIENSQ (part-time)",
+  "affiliation_secondary": null,
   "email": "jkmcoma7@gmail.com",
   "photo": "assets/img/prof_pic.jpg",
-  "bio": "I am an AI Researcher at <strong>INTERX</strong>, and I also work part-time with <strong>SAPIENSQ</strong>. I received my M.S. in Business IT from <strong>Kookmin University</strong>. I study <strong>representation learning</strong>: when learned representations capture the real structure of the data, and why different models converge to similar ones. I test these questions on EEG and tabular foundation models, with controlled, multi-seed evaluation.",
+  "bio": "I am an AI Researcher at <strong>INTERX</strong>. I received my M.S. in Business IT from <strong>Kookmin University</strong>. I study <strong>representation learning</strong>: when learned representations capture the real structure of the data, and why different models converge to similar ones. I test these questions on EEG and tabular foundation models, with controlled, multi-seed evaluation.",
   "research_interests": [
     "Representation Learning",
     "Self-supervised Learning (JEPA)",
@@ -30,12 +30,6 @@
       "organization": "INTERX, GenAI Team",
       "period": "2026.05 - Present",
       "description": "Ontology and knowledge-graph tools, and LLM serving."
-    },
-    {
-      "title": "AI Researcher (part-time)",
-      "organization": "SAPIENSQ",
-      "period": "2026.08 - Present",
-      "description": "LLM-based simulation of decision-making, and tabular foundation models for survey prediction."
     },
     {
       "title": "AI Research Engineer",
@@ -75,6 +69,11 @@
       "title": "Travel Award",
       "event": "NeurIPS 2025 Workshop on Foundation Models for the Brain and Body",
       "date": "2025.12"
+    },
+    {
+      "title": "Top Excellence Award (최우수상)",
+      "event": "2022 문화·관광 데이터 분석대회, 한국문화관광연구원",
+      "date": "2022.08"
     }
   ]
 }
